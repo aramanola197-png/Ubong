@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uncle Ubong | Web3 KOL & Community Builder</title>
+  <meta name="description" content="Uncle Ubong — Web3 KOL, Community Builder, Content Creator & Personal Branding Preacher from Nigeria. Official Ambassador for Bybit, Codatta & ProjectzeroIO." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" /></noscript>
+
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bg-deep:      #03080f;
+      --bg-mid:       #060d18;
+      --bg-card:      #0a1628;
+      --bg-card2:     #0d1e35;
+      --accent:       #00d4ff;
+      --accent2:      #0af5b0;
+      --accent3:      #f5a623;
+      --text-primary: #e8f4fd;
+      --text-muted:   #7a9ab8;
+      --text-dim:     #3d5a78;
+      --border:       rgba(0, 212, 255, 0.12);
+      --border-glow:  rgba(0, 212, 255, 0.35);
+      --glow-cyan:    rgba(0, 212, 255, 0.15);
+      --glow-green:   rgba(10, 245, 176, 0.12);
+      --radius:       16px;
+      --radius-sm:    8px;
+      --transition:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
+
+    /* ===== ANIMATED BACKGROUND CANVAS ===== */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 3rem);
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 0;
+      transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(3, 8, 15, 0.88);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      transition: opacity var(--transition);
+    }
+    .nav-logo:hover { opacity: 0.85; }
+    .nav-logo-img {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      object-fit: cover;
+      box-shadow: 0 0 12px var(--glow-cyan);
+    }
+    .nav-logo-fallback {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, #0d3b5e 0%, #004d70 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      box-shadow: 0 0 12px var(--glow-cyan);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 3vw, 2rem);
+    }
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 0.45rem 1.1rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent) !important;
+      letter-spacing: 0.06em;
+      transition: background var(--transition), color var(--transition), box-shadow var(--transition) !important;
+    }
+    .nav-cta:hover {
+      background: var(--accent) !important;
+      color: var(--bg-deep) !important;
+      box-shadow: 0 0 20px var(--glow-cyan);
+    }
+    .nav-cta::after { display: none !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ===== MOBILE NAV DRAWER ===== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(3, 8, 15, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 99;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--accent); }
+
+    /* ===== SECTIONS ===== */
+    section { position: relative; z-index: 1; }
+
+    /* ===== HERO SECTION ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: clamp(6rem, 15vw, 10rem) 0 clamp(4rem, 8vw, 6rem);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border-glow);
+      border-radius: 99px;
+      background: rgba(0, 212, 255, 0.06);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+    .hero-name {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .hero-name .glitch-name {
+      display: block;
+      color: var(--text-primary);
+    }
+    .hero-tagline {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 0.75rem 1.75rem;
+      background: var(--accent);
+      color: var(--bg-deep);
+      border-radius: 99px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      transition: box-shadow var(--transition), transform var(--transition), background var(--transition);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      padding: 0.75rem 1.75rem;
+      background: transparent;
+      color: var(--text-primary);
+      border-radius: 99px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      border: 1.5px solid var(--border-glow);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .hero-image-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .hero-img-ring {
+      width: clamp(200px, 28vw, 320px);
+      height: clamp(200px, 28vw, 320px);
+      border-radius: 50%;
+      position: relative;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, transparent 100%);
+    }
+    .hero-img-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 3px solid var(--bg-deep);
+    }
+    .hero-img-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .hero-img-glow {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-stats {
+      display: flex;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ===== SCROLL REVEAL UTILITY ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 2rem;
+      height: 1.5px;
+      background: var(--accent);
+      display: block;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+    .section-title span { color: var(--accent); }
+    .section-subtitle {
+      margin-top: 1rem;
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    #about {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-frame {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+    }
+    .about-img-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .about-img-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(3,8,15,0.7) 100%);
+      pointer-events: none;
+    }
+    .about-img-tag {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      padding: 0.4rem 0.85rem;
+      background: rgba(0,212,255,0.12);
+      border: 1px solid var(--border-glow);
+      border-radius: 99px;
+      backdrop-filter: blur(8px);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      z-index: 2;
+    }
+    .about-accent-box {
+      position: absolute;
+      top: -16px; right: -16px;
+      width: 120px; height: 120px;
+      border: 1.5px solid var(--border-glow);
+      border-radius: var(--radius);
+      z-index: -1;
+      background: var(--bg-card2);
+    }
+    .about-content p {
+      color: var(--text-muted);
+      font-size: clamp(0.9rem, 1.7vw, 1.025rem);
+      line-height: 1.9;
+      margin-bottom: 1.25rem;
+    }
+    .about-content p strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .about-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-left: 3px solid var(--accent2);
+      border-radius: var(--radius-sm);
+      margin-top: 1.75rem;
+    }
+    .about-highlight-icon {
+      width: 36px; height: 36px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: rgba(10,245,176,0.1);
+      border: 1px solid rgba(10,245,176,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-highlight-icon svg { width: 18px; height: 18px; }
+    .about-highlight p {
+      margin: 0 !important;
+      font-size: 0.9rem !important;
+      font-style: italic;
+      color: var(--text-muted) !important;
+    }
+    .about-highlight p span {
+      color: var(--accent2);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* ===== MEDIUM CALLOUT ===== */
+    #medium-callout {
+      padding: 0 0 clamp(4rem, 8vw, 6rem);
+    }
+    .medium-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card2) 100%);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(2rem, 5vw, 3.5rem);
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .medium-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 0 40px var(--glow-cyan);
+    }
+    .medium-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle at top right, rgba(0,212,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .medium-icon {
+      width: 70px; height: 70px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d1e35, #0a1628);
+      border: 1.5px solid var(--border-glow);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 24px var(--glow-cyan);
+    }
+    .medium-icon svg { width: 32px; height: 32px; }
+    .medium-text { flex: 1; }
+    .medium-text h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .medium-text p {
+      color: var(--text-muted);
+      font-size: clamp(0.875rem, 1.6vw, 1rem);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+    .medium-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .medium-tag {
+      padding: 0.25rem 0.7rem;
+      background: rgba(0,212,255,0.07);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== SKILLS SECTION ===== */
+    #skills {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 1.25rem;
+    }
+    .skill-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      cursor: default;
+    }
+    .skill-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 20px var(--glow-cyan);
+    }
+    .skill-icon {
+      width: 42px; height: 42px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+    }
+    .skill-icon svg { width: 20px; height: 20px; }
+    .skill-icon.green { background: rgba(10,245,176,0.08); border-color: rgba(10,245,176,0.25); }
+    .skill-icon.cyan  { background: rgba(0,212,255,0.08);  border-color: rgba(0,212,255,0.25);  }
+    .skill-icon.gold  { background: rgba(245,166,35,0.08);  border-color: rgba(245,166,35,0.25);  }
+    .skill-info h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+    .skill-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== PROJECTS / CAMPAIGNS SECTION ===== */
+    #projects {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .project-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 25px var(--glow-cyan);
+    }
+    .project-card:hover::before { opacity: 1; }
+    .project-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .project-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-ambassador { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.25); }
+    .badge-content    { background: rgba(10,245,176,0.1); color: var(--accent2); border: 1px solid rgba(10,245,176,0.25); }
+    .badge-mod        { background: rgba(245,166,35,0.1); color: var(--accent3); border: 1px solid rgba(245,166,35,0.25); }
+    .badge-community  { background: rgba(160,80,255,0.1); color: #c084fc; border: 1px solid rgba(160,80,255,0.25); }
+    .project-icon-wrap {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .project-icon-wrap svg { width: 20px; height: 20px; }
+    .project-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .project-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      flex: 1;
+    }
+    .project-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+    .project-card-footer svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ===== EXPERIENCE TIMELINE ===== */
+    #experience {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 0;
+      width: 1.5px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 3rem;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 0.35rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-deep);
+      box-shadow: 0 0 10px var(--glow-cyan);
+      transform: translateX(-5.25px);
+    }
+    .timeline-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+    .timeline-item h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+    .timeline-role {
+      font-size: 0.82rem;
+      color: var(--accent2);
+      font-weight: 500;
+      margin-bottom: 0.65rem;
+      letter-spacing: 0.03em;
+    }
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    #contact {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    .contact-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-wrapper .section-label { justify-content: center; }
+    .contact-wrapper .section-label::before { display: none; }
+    .contact-desc {
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin: 1.25rem 0 2.5rem;
+    }
+    .contact-x-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2.5rem 3.5rem;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      margin: 0 auto 0;
+    }
+    .contact-x-link:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 0 50px var(--glow-cyan);
+      transform: translateY(-4px);
+    }
+    .x-icon-wrap {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #000;
+      border: 2px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .contact-x-link:hover .x-icon-wrap {
+      border-color: rgba(255,255,255,0.35);
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    .x-icon-wrap svg { width: 32px; height: 32px; }
+    .contact-x-handle {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .contact-x-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-family: 'Space Mono', monospace;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ===== FLOATING MESSAGE BUTTON ===== */
+    .fab {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 200;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,212,255,0.4), 0 0 0 0 rgba(0,212,255,0.4);
+      animation: fab-pulse 3s infinite;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(0,212,255,0.6);
+      animation: none;
+    }
+    .fab svg { width: 22px; height: 22px; color: var(--bg-deep); }
+    @keyframes fab-pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(0,212,255,0.4), 0 0 0 0 rgba(0,212,255,0.4); }
+      50%       { box-shadow: 0 4px 20px rgba(0,212,255,0.4), 0 0 0 10px rgba(0,212,255,0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-image-wrap {
+        order: -1;
+        margin: 0 auto;
+      }
+      .hero-desc { margin: 0 auto 2.5rem; }
+      .hero-actions { justify-content: center; }
+      .hero-stats  { justify-content: center; }
+      .hero-badge  { margin-left: auto; margin-right: auto; }
+      .about-grid  { grid-template-columns: 1fr; }
+      .about-img-wrap { max-width: 360px; margin: 0 auto; }
+      .about-accent-box { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .medium-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .medium-tags { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .contact-x-link { padding: 2rem 2rem; width: 100%; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ANIMATED BACKGROUND ===== -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <span class="nav-logo-fallback" id="nav-fallback" style="display:none;">UU</span>
+          <img src="pfp-ubong.jpg" alt="Uncle Ubong" class="nav-logo-img" id="nav-pfp"
+               onerror="this.style.display='none'; document.getElementById('nav-fallback').style.display='flex';" />
+          Uncle Ubong
+        </a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Campaigns</a>
+          <a href="#experience">Journey</a>
+          <a href="#contact" class="nav-cta">Hire Me</a>
+        </div>
+        <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#about"      onclick="closeMobileNav()">About</a>
+    <a href="#skills"     onclick="closeMobileNav()">Skills</a>
+    <a href="#projects"   onclick="closeMobileNav()">Campaigns</a>
+    <a href="#experience" onclick="closeMobileNav()">Journey</a>
+    <a href="#contact"    onclick="closeMobileNav()">Hire Me</a>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <span class="hero-badge-dot"></span>
+            Available for Collaborations &amp; Ambassadorships
+          </div>
+          <h1 class="hero-name reveal delay-1">
+            <span class="glitch-name" id="hero-glitch-name">Uncle Ubong</span>
+          </h1>
+          <p class="hero-tagline reveal delay-2">
+            Web3 KOL &nbsp;&middot;&nbsp; Community Builder &nbsp;&middot;&nbsp; Content King
+          </p>
+          <p class="hero-desc reveal delay-3">
+            Simplifying Web3, growing strong communities, and preaching the culture from the heart of Nigeria. 
+            Official Ambassador &amp; KOL for Bybit, Codatta, and ProjectzeroIO — with 4+ years of relentless presence on X.
+          </p>
+          <div class="hero-actions reveal delay-4">
+            <a href="#projects" class="btn-primary">View Campaigns</a>
+            <a href="#contact" class="btn-outline">Connect With Me</a>
+          </div>
+          <div class="hero-stats reveal delay-5">
+            <div class="stat-item">
+              <div class="stat-num">10.8K+</div>
+              <div class="stat-label">X Followers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4+</div>
+              <div class="stat-label">Years Active</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3</div>
+              <div class="stat-label">Official Ambassadorships</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">&#8734;</div>
+              <div class="stat-label">Community Impact</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap reveal-right delay-2">
+          <div class="hero-img-ring">
+            <div class="hero-img-inner">
+              <img src="pfp-ubong.jpg" alt="Uncle Ubong"
+                   onerror="this.style.background='linear-gradient(135deg,#0d3b5e,#004d70)'; this.style.display='block';" />
+            </div>
+          </div>
+          <div class="hero-img-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal-left">
+          <div class="about-img-frame">
+            <img src="pfp-ubong.jpg" alt="Uncle Ubong — Web3 KOL"
+                 onerror="this.style.background='linear-gradient(135deg,#0d3b5e 0%,#0a1628 100%)'; this.style.display='block'; this.alt='';" />
+            <div class="about-img-tag">Rivers State, Nigeria</div>
+          </div>
+          <div class="about-accent-box"></div>
+        </div>
+        <div class="about-content reveal-right">
+          <div class="section-header">
+            <div class="section-label">About Me</div>
+            <h2 class="section-title">Not Just Another <span>Web3 Face</span></h2>
+          </div>
+          <p>
+            I'm <strong>Uncle Ubong</strong> — a Web3 KOL, Community Builder, and Content Creator operating at the intersection of education, 
+            culture, and digital growth. Since stepping into the space in late 2021, I've committed every single day to showing up, creating, 
+            building, and preaching the Web3 gospel to anyone willing to learn.
+          </p>
+          <p>
+            What started as early trading evolved into something far bigger — a mission to <strong>simplify Web3 for real people</strong>, 
+            grow authentic communities, and help projects gain the visibility they deserve. From crafting viral X threads to writing 
+            in-depth educational content on Medium, I combine strategy with genuine passion.
+          </p>
+          <p>
+            As an <strong>Official Ambassador for Bybit, Codatta, and ProjectzeroIO</strong>, and a dedicated Moderator at Aisarlabs, 
+            I don't just carry the title — I put in the work. Every campaign, every post, every community initiative is built with 
+            intention and driven by results.
+          </p>
+          <div class="about-highlight">
+            <div class="about-highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent2)">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <p><span>"I simplify Web3 and grow strong communities."</span> I'm a KOL, a moderator, a writer, and an ambassador — 
+            I motivate creators to show up daily and win. I'm one of the Best.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEDIUM CALLOUT ===== -->
+  <section id="medium-callout">
+    <div class="container">
+      <div class="medium-card reveal">
+        <div class="medium-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16v16H4z" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/>
+          </svg>
+        </div>
+        <div class="medium-text">
+          <h3>Published on Medium</h3>
+          <p>
+            Uncle Ubong writes consistently on Medium — covering Web3 data infrastructure, AI failures, food science deep-dives, 
+            RWA breakdowns, weekly campaign recaps, and creator culture. Real knowledge, clearly delivered. Every article is designed 
+            to educate, spark conversation, and move the needle.
+          </p>
+          <div class="medium-tags">
+            <span class="medium-tag">LLM Failures</span>
+            <span class="medium-tag">Codatta Dataset Series</span>
+            <span class="medium-tag">RWAs</span>
+            <span class="medium-tag">AI Infrastructure</span>
+            <span class="medium-tag">Food Science</span>
+            <span class="medium-tag">Web3 Culture</span>
+          </div>
+          <a href="https://uncleubong.medium.com" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.85rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Read on Medium
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Core Competencies</div>
+        <h2 class="section-title">What I <span>Bring to the Table</span></h2>
+        <p class="section-subtitle">
+          A battle-tested toolkit forged through years of real-world Web3 work — not theory, not fluff.
+          Just skills that deliver results for communities and projects that matter.
+        </p>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card reveal delay-1">
+          <div class="skill-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Web3 Community Building</h4>
+            <p>Launching and scaling engaged communities on Discord, WhatsApp, and X around learning, hunting, and earning in Web3.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-2">
+          <div class="skill-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Personal Branding Strategy</h4>
+            <p>Helping creators and builders own their identity, amplify their voice, and turn daily presence into influence and opportunity.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-3">
+          <div class="skill-icon gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Content Creation</h4>
+            <p>X threads, educational posts, memes, Medium articles — creating content that educates, entertains, and converts consistently.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-1">
+          <div class="skill-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Ambassador &amp; KOL Representation</h4>
+            <p>Official face and voice for top-tier Web3 projects — Bybit, Codatta, ProjectzeroIO — with authentic, results-driven promotion.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-2">
+          <div class="skill-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Project Visibility Campaigns</h4>
+            <p>Designing and executing booster campaigns, weekly recaps, and coordinated content pushes that deliver real exposure for Web3 projects.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-3">
+          <div class="skill-icon gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Web3 Education &amp; Simplification</h4>
+            <p>Breaking down complex DeFi, AI infrastructure, RWAs, and data topics into digestible, shareable content for everyday audiences.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-1">
+          <div class="skill-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Community Moderation</h4>
+            <p>Active moderator at Aisarlabs — keeping communities healthy, engaged, informed, and aligned with project culture and values.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-2">
+          <div class="skill-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>AI Data Contribution</h4>
+            <p>Writing structured dataset series on LLM failures and AI infrastructure for Codatta — contributing to the future of verified AI training data.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-3">
+          <div class="skill-icon gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Audience Engagement &amp; Motivation</h4>
+            <p>Keeping communities active, inspired, and moving daily — because showing up consistently is the real edge in Web3.</p>
+          </div>
+        </div>
+
+        <div class="skill-card reveal delay-1">
+          <div class="skill-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="skill-info">
+            <h4>Cross-Platform Content</h4>
+            <p>Publishing across X, Medium, and TikTok — adapting messaging and format to maximize reach on every platform simultaneously.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS / CAMPAIGNS ===== -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Work &amp; Campaigns</div>
+        <h2 class="section-title">Selected <span>Collaborations</span></h2>
+        <p class="section-subtitle">
+          Every partnership here is earned, not bought. Real projects, real impact, real results — 
+          built on trust, consistency, and deep knowledge of Web3 culture.
+        </p>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card reveal delay-1">
+          <div class="project-card-header">
+            <span class="project-badge badge-ambassador">Ambassador</span>
+            <div class="project-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+            </div>
+          </div>
+          <h3>Bybit Official Ambassador</h3>
+          <p>
+            Serving as an official face of Bybit — one of the world's leading crypto exchanges — through community engagement, 
+            promotional content, and consistent brand advocacy. Representing Bybit to a growing Nigerian and African Web3 audience 
+            with authentic, high-trust content.
+          </p>
+          <div class="project-card-footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Ongoing · Exchange Ambassador
+          </div>
+        </div>
+
+        <div class="project-card reveal delay-2">
+          <div class="project-card-header">
+            <span class="project-badge badge-content">Content Series</span>
+            <div class="project-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+          </div>
+          <h3>Codatta Ambassador &amp; Dataset Series</h3>
+          <p>
+            Official Ambassador for Codatta — an AI data infrastructure platform — contributing structured dataset series on LLM failures, 
+            running weekly recap campaigns, and creating booster content. Bridging the gap between Web3 communities and the future of 
+            verified AI training data.
+          </p>
+          <div class="project-card-footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Ongoing · AI Data + Web3
+          </div>
+        </div>
+
+        <div class="project-card reveal delay-3">
+          <div class="project-card-header">
+            <span class="project-badge badge-ambassador">Ambassador</span>
+            <div class="project-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+          </div>
+          <h3>ProjectzeroIO Official Ambassador</h3>
+          <p>
+            Representing ProjectzeroIO across content and community — promoting DeFi and infrastructure-level Web3 products 
+            through educational threads, visibility campaigns, and strategic KOL engagement. Turning complex infrastructure narratives 
+            into compelling community-first stories.
+          </p>
+          <div class="project-card-footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Ongoing · DeFi Infrastructure
+          </div>
+        </div>
+
+        <div class="project-card reveal delay-1">
+          <div class="project-card-header">
+            <span class="project-badge badge-mod">Moderator</span>
+            <div class="project-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+          </div>
+          <h3>Aisarlabs Community Moderator</h3>
+          <p>
+            Active moderator for Aisarlabs — maintaining community health, driving engagement, managing discussions, and ensuring 
+            members stay informed, aligned, and motivated. A role built on trust, responsiveness, and deep product knowledge.
+          </p>
+          <div class="project-card-footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Ongoing · Community Role
+          </div>
+        </div>
+
+        <div class="project-card reveal delay-2">
+          <div class="project-card-header">
+            <span class="project-badge badge-content">Content King</span>
+            <div class="project-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+          </div>
+          <h3>Personal Branding Threads on X</h3>
+          <p>
+            A library of viral educational threads on X covering personal branding, showing up daily, finding opportunities in Web3, 
+            and the mindset needed to win in the space. Over 10,800 followers built on pure, consistent, authentic content — no shortcuts.
+          </p>
+          <div class="project-card-footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            2021–Present · X / Twitter
+          </div>
+        </div>
+
+        <div class="project-card reveal delay-3">
+          <div class="project-card-header">
+            <span class="project-badge badge-community">Community</span>
+            <div class="project-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+          </div>
+          <h3>Web3 Learning &amp; Hunting Communities</h3>
+          <p>
+            Built and scaled WhatsApp and Discord communities focused on finding opportunities, learning Web3, and earning together. 
+            These grassroots groups have become real hubs for entry-level and intermediate users entering the crypto and Web3 space across Africa.
+          </p>
+          <div class="project-card-footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            2022–Present · Grassroots Web3
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE TIMELINE ===== -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">The Journey</div>
+        <h2 class="section-title">How the <span>Story Unfolded</span></h2>
+        <p class="section-subtitle">
+          Every great builder has an origin story. This one started in November 2021 
+          and hasn't stopped evolving since.
+        </p>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">November 2021</div>
+          <h3>Entered X — The Beginning</h3>
+          <div class="timeline-role">Crypto Trader / Explorer</div>
+          <p>
+            Joined X (Twitter) and immediately began engaging with the crypto and Web3 ecosystem. 
+            Started as a trader, absorbing everything — DeFi, NFTs, communities, narratives — 
+            and quickly recognized that community and communication were the real edge.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal delay-2">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2022</div>
+          <h3>Community Builder Emerges</h3>
+          <div class="timeline-role">Web3 Community Builder</div>
+          <p>
+            Shifted focus from trading to building — launched WhatsApp and Web3 learning communities 
+            designed to help everyday people find opportunities, learn the space, and earn. 
+            The preacher energy was real: show up daily, educate, and win together.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal delay-3">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2022 – 2023</div>
+          <h3>Content Strategy Takes Shape</h3>
+          <div class="timeline-role">Content Creator / KOL</div>
+          <p>
+            Refined the content voice — educational threads, memes with meaning, and personal branding posts that resonated 
+            across Web3 circles. Began writing on Medium, covering data, AI, and Web3 culture with the same direct, 
+            no-fluff approach that defines the Uncle Ubong brand.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2023 – 2024</div>
+          <h3>Official Ambassador Roles Begin</h3>
+          <div class="timeline-role">KOL · Official Ambassador</div>
+          <p>
+            Earned trust and recognition from major Web3 projects. Became Official Ambassador for 
+            Bybit, Codatta, and ProjectzeroIO — three distinct verticals covering exchange, AI data, and DeFi infrastructure. 
+            Simultaneously took on the Aisarlabs Moderator role, cementing a multi-platform professional identity.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal delay-2">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024 – Present</div>
+          <h3>Seasoned KOL &amp; Preacher of the Culture</h3>
+          <div class="timeline-role">Web3 KOL · Ambassador · Community Strategist</div>
+          <p>
+            With 10.8K+ followers on X, three active ambassadorships, a growing Medium presence, 
+            and thriving communities, the focus now is on scaling impact — helping more projects get seen, 
+            more creators find their voice, and more everyday people win in Web3. The mission never changes. 
+            The execution only gets sharper.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="section-label reveal">Connect</div>
+        <h2 class="section-title reveal delay-1">
+          Let's Build <span>Together</span>
+        </h2>
+        <p class="contact-desc reveal delay-2">
+          Whether you're a Web3 project looking for a dedicated KOL and Ambassador, a brand ready to reach 
+          engaged African Web3 communities, or a creator who wants to level up their personal brand — 
+          the door is open. One conversation can change everything. Reach out on X and let's talk.
+        </p>
+        <a href="https://twitter.com/Ubong_007" target="_blank" rel="noopener noreferrer" class="contact-x-link reveal delay-3">
+          <div class="x-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L2.1 2.25h6.993l4.255 5.631L18.244 2.25zM17.1 19.77h1.833L7.044 4.126H5.076L17.1 19.77z"/>
+            </svg>
+          </div>
+          <span class="contact-x-handle">@Ubong_007</span>
+          <span class="contact-x-sub">10.8K+ Followers · Active Daily</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Uncle <span>Ubong</span></div>
+        <div class="footer-copy">
+          &copy; 2026 Uncle Ubong · Rivers State, Nigeria
+        </div>
+        <div class="footer-links">
+          <a href="https://twitter.com/Ubong_007" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+          <a href="https://uncleubong.medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
+          <a href="#hero">Back to Top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING ACTION BUTTON ===== -->
+  <button class="fab" aria-label="Contact Uncle Ubong" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+    </svg>
+  </button>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+  (function() {
+
+    /* ---- ANIMATED CANVAS BACKGROUND ---- */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, particles = [], lines = [], frameCount = 0;
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    /* Floating orbs / nodes */
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(initial) {
+        this.x  = Math.random() * W;
+        this.y  = initial ? Math.random() * H : H + 20;
+        this.vy = -(0.12 + Math.random() * 0.28);
+        this.vx = (Math.random() - 0.5) * 0.18;
+        this.r  = 1 + Math.random() * 2.2;
+        this.alpha = 0.15 + Math.random() * 0.45;
+        this.color = Math.random() > 0.5 ? '0,212,255' : '10,245,176';
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.y < -10) this.reset(false);
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    /* Drifting grid lines */
+    class GridLine {
+      constructor() { this.reset(true); }
+      reset(initial) {
+        this.horizontal = Math.random() > 0.5;
+        if (this.horizontal) {
+          this.pos = initial ? Math.random() * H : H + 5;
+          this.speed = -(0.06 + Math.random() * 0.1);
+        } else {
+          this.pos = initial ? Math.random() * W : -5;
+          this.speed = 0.06 + Math.random() * 0.1;
+        }
+        this.alpha = 0.02 + Math.random() * 0.05;
+        this.color = Math.random() > 0.5 ? '0,212,255' : '10,245,176';
+      }
+      update() {
+        this.pos += this.speed;
+        if (this.horizontal && this.pos < -10) this.reset(false);
+        if (!this.horizontal && this.pos > W + 10) this.reset(false);
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(${this.color},${this.alpha})`;
+        ctx.lineWidth = 0.6;
+        if (this.horizontal) {
+          ctx.moveTo(0, this.pos);
+          ctx.lineTo(W, this.pos);
+        } else {
+          ctx.moveTo(this.pos, 0);
+          ctx.lineTo(this.pos, H);
+        }
+        ctx.stroke();
+      }
+    }
+
+    for (let i = 0; i < 80; i++)  particles.push(new Particle());
+    for (let i = 0; i < 18; i++)  lines.push(new GridLine());
+
+    function drawConnections() {
+      const maxDist = 140;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.06;
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    /* Slow ripple pulse */
+    let ripples = [];
+    function spawnRipple() {
+      ripples.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0, maxR: 80 + Math.random() * 120,
+        alpha: 0.12,
+        color: Math.random() > 0.5 ? '0,212,255' : '10,245,176'
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      frameCount++;
+
+      ctx.clearRect(0, 0, W, H);
+
+      /* Subtle dark gradient overlay */
+      const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W * 0.75);
+      grad.addColorStop(0, 'rgba(6,13,24,0)');
+      grad.addColorStop(1, 'rgba(3,8,15,0.4)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      lines.forEach(l => { l.update(); l.draw(); });
+      drawConnections();
+      particles.forEach(p => { p.update(); p.draw(); });
+
+      /* Ripples */
+      if (frameCount % 160 === 0) spawnRipple();
+      ripples = ripples.filter(rp => rp.alpha > 0.005);
+      ripples.forEach(rp => {
+        rp.r += 0.5;
+        rp.alpha *= 0.985;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${rp.color},${rp.alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    }
+    animate();
+
+
+    /* ---- NAVBAR SCROLL EFFECT ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+
+    /* ---- HAMBURGER MENU ---- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+    hamburger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') hamburger.click();
+    });
+    window.closeMobileNav = function() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    };
+    document.addEventListener('click', e => {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+
+    /* ---- SCROLL REVEAL ---- */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+
+    /* ---- HERO GLITCH NAME EFFECT ---- */
+    const FINAL_NAME = 'Uncle Ubong';
+    const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&';
+    const glitchEl = document.getElementById('hero-glitch-name');
+
+    function scrambleName() {
+      let iteration = 0;
+      const totalFrames = FINAL_NAME.length * 5;
+      const interval = setInterval(() => {
+        glitchEl.textContent = FINAL_NAME
+          .split('')
+          .map((char, idx) => {
+            if (char === ' ') return ' ';
+            if (idx < Math.floor(iteration / 5)) return char;
+            return CHARS[Math.floor(Math.random() * CHARS.length)];
+          })
+          .join('');
+        iteration++;
+        if (iteration > totalFrames) {
+          clearInterval(interval);
+          glitchEl.textContent = FINAL_NAME;
+        }
+      }, 45);
+    }
+
+    /* Trigger after short delay on load */
+    setTimeout(scrambleName, 600);
+
+    /* Re-trigger on scroll into view via IO on hero */
+    const heroSection = document.getElementById('hero');
+    const heroIO = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setTimeout(scrambleName, 200);
+        }
+      });
+    }, { threshold: 0.5 });
+    heroIO.observe(heroSection);
+
+
+    /* ---- ACTIVE NAV LINK HIGHLIGHT ON SCROLL ---- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 150) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--accent)' : '';
+      });
+    }, { passive: true });
+
+  })();
+  </script>
+</body>
+</html>
